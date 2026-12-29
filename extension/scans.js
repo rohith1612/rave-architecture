@@ -1,8 +1,7 @@
 // Only extension pages can read session storage. Keep one snapshot per recent listing.
 const RAVE_SCANS = (() => {
-  const photos = {P1001: "buds", P1002: "band", P1003: "kettle"};
-  const image = scan => scan.demo && Object.hasOwn(photos, scan.product.id)
-    ? `assets/${photos[scan.product.id]}.webp` : "assets/logo.svg";
+  const image = scan => scan.demo && /^http:\/\/(127\.0\.0\.1|localhost):500[01]\/assets\/[\w-]+\.webp$/.test(scan.product.image)
+    ? scan.product.image : "assets/logo.svg";
   const url = scan => chrome.runtime.getURL("dashboard.html") +
     (scan ? `?scan=${encodeURIComponent(scan.scanId)}` : "");
 
@@ -15,11 +14,11 @@ const RAVE_SCANS = (() => {
     const {product, summary, graph, reasons, explanation, analysisId} = result;
     const scan = {
       scanId: crypto.randomUUID(), demo, product, summary, reasons, graph, explanation, analysisId,
-      reviews: result.reviews.map(({reviewerHash, author, rating, verifiedPurchase, mine, clean_text, nlp_risk, graph_risk,
+      reviews: result.reviews.map(({reviewerHash, author, rating, verifiedPurchase, verifiedVia, mine, clean_text, nlp_risk, graph_risk,
                                     trust_score, verdict, all_flags}) =>
-        ({reviewerHash, author, rating, verifiedPurchase, mine, clean_text, nlp_risk, graph_risk, trust_score, verdict, all_flags})),
+        ({reviewerHash, author, rating, verifiedPurchase, verifiedVia, mine, clean_text, nlp_risk, graph_risk, trust_score, verdict, all_flags})),
     };
-    const previous = (await list()).filter(s => s.demo !== demo || s.product.id !== product.id ||
+    const previous = (await list()).filter(s => s.demo !== demo || s.product.store !== product.store || s.product.id !== product.id ||
       (!demo && s.product.title !== product.title));
     await chrome.storage.session.set({scans: [scan, ...previous.slice(0, 2)]});
     return scan;

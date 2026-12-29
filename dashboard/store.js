@@ -1,5 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const products = [...document.querySelectorAll("[data-product-section]")];
+const store = $('meta[property="og:site_name"]').content;
+const gtin = p => p.querySelector('[itemprop=gtin13]').content;
 const tabs = [...document.querySelectorAll("[data-tab]")];
 const popup = $("#shopDialog");
 const cart = new Map();
@@ -24,10 +26,12 @@ function selectProduct(next) {
   });
   $("#current").textContent = title(product);
   $("#category").textContent = product.dataset.category;
-  document.title = `${title(product)} · Orbit`;
+  document.title = `${title(product)} · ${store}`;
+  history.replaceState(null, "", `?gtin=${gtin(product)}`);
 }
 tabs.forEach((tab, i) => tab.onclick = () => selectProduct(products[i]));
-selectProduct(product);
+const requested = new URLSearchParams(location.search).get("gtin");
+selectProduct(products.find(p => gtin(p) === requested) || product);
 
 function modal(heading, content, zoom = false) {
   popup.classList.toggle("zoom", zoom);
@@ -89,11 +93,12 @@ function showCart() {
   $(".modal-body").insertAdjacentHTML("beforeend", `<p>Demo total: <b>${rupees(total)}</b> · No payment required</p>
     <button class="solid">Place demo order</button>`);
   $(".modal-body .solid").onclick = () => {
-    const productIds = new Set([...cart.values()].map(item => item.product.dataset.productId));
+    const productIds = new Set([...cart.values()].map(item => gtin(item.product)));
     cart.clear();
+    $("#toast").hidden = true;
     updateBag();
     const number = 100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000;
-    modal("Order confirmed", `<p>Thank you for shopping at Orbit. No payment was taken.</p>
+    modal("Order confirmed", `<p>Thank you for shopping at ${store}. No payment was taken.</p>
       <p>Order ID: <strong id="orderNumber" data-products="${[...productIds].join(" ")}">ORD-2026-${number}</strong></p>
       <button class="solid">Continue shopping</button>`);
     $(".modal-body .solid").onclick = () => popup.close();
@@ -104,7 +109,7 @@ function listProducts(items) {
   if (!items.length) $(".matches").innerHTML = "<p>No matching products.</p>";
 }
 $("#openSearch").onclick = () => {
-  modal("Search Orbit", '<input placeholder="Find a product" aria-label="Search" autofocus><div class="matches"></div>');
+  modal(`Search ${store}`, '<input placeholder="Find a product" aria-label="Search" autofocus><div class="matches"></div>');
   listProducts(products);
   $(".modal-body input").oninput = e => listProducts(products.filter(p =>
     `${title(p)} ${p.dataset.category}`.toLowerCase().includes(e.target.value.trim().toLowerCase())));

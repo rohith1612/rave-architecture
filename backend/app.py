@@ -6,9 +6,11 @@ import re
 import sqlite3
 import urllib.request
 from pathlib import Path
+from threading import Thread
 
 from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
+from werkzeug.serving import make_server
 
 from aggregator import aggregate
 from graph_analysis import analyze_graph
@@ -47,8 +49,10 @@ def run_pipeline(product: dict, reviews: list) -> dict:
         r = dict(text=scrub(raw.get("text")), rating=int(raw.get("rating", 3)))
         r["reviewId"] = f"{product.get('id', 'P')}-R{idx + 1}"
         r["author"] = scrub(raw.get("author") or f"Anonymous {idx + 1}")
-        # Orbit's simulated public badge is metadata, not a review-risk signal.
+        # A storefront's public badge is metadata, not a review-risk signal.
         r["verifiedPurchase"] = raw.get("verifiedPurchase") if isinstance(raw.get("verifiedPurchase"), bool) else None
+        if r["verifiedPurchase"] and raw.get("verifiedVia") in ("Orbit", "Harbor"):
+            r["verifiedVia"] = raw["verifiedVia"]
         r["reviewerHash"] = reviewer_hash(raw.get("reviewerId") or r["author"])
         r["timestamp"] = raw.get("timestamp") or ""
         nlp = classify(r, sentiments[idx])
@@ -66,6 +70,8 @@ def run_pipeline(product: dict, reviews: list) -> dict:
             "category": product.get("category") or "Imported",
             "image": product.get("image") or "📦",
             "price": product.get("price") or "",
+            "store": product.get("store") or "Orbit",
+            "gtin": product.get("gtin") or "",
         },
         "summary": summary,
         "classifier": ENGINE,
@@ -86,6 +92,12 @@ def sample_products():
 
 
 STORE = ROOT / "dashboard"
+harbor = Flask("harbor", static_folder=None)
+
+
+@harbor.get("/")
+def serve_harbor():
+    return send_from_directory(STORE, "harbor.html")
 
 
 @app.get("/")
@@ -99,6 +111,10 @@ def serve_store():
 @app.get("/store.js")
 @app.get("/store.css")
 @app.get("/assets/<path:filename>")
+@harbor.get("/store.js")
+@harbor.get("/store.css")
+@harbor.get("/harbor.css")
+@harbor.get("/assets/<path:filename>")
 def store_asset(filename=None):
     if filename:
         return send_from_directory(STORE / "assets", filename)
@@ -322,4 +338,7 @@ def audit():
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "5000"))
-    app.run(host="127.0.0.1", port=port, debug=False)
+    # A separate origin and a storefront-only app: Harbor serves no API routes.
+    with make_server("127.0.0.1", 5001, harbor, threaded=True) as second_store:
+        Thread(target=second_store.serve_forever, daemon=True).start()
+        app.run(host="127.0.0.1", port=port, debug=False)

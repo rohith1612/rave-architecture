@@ -1,0 +1,34 @@
+:root{--ink:#10383c;--violet:#087667;--sub:#506c6d;--edge:#dce4df}
+body{background:#fcfcf8}
+header{background:#10383c;color:white;border:none;position:sticky;top:0;z-index:2}
+html{scroll-padding-top:74px}
+.bar{height:74px}
+.brand,h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+.brand{font-size:32px;letter-spacing:-1px;gap:11px}
+nav button{color:#d1e7e1}
+header :is(button,a):hover,nav button[aria-pressed=true]{color:#92eed8}
+nav button[aria-pressed=true]:after{bottom:0}
+.breadcrumb{height:62px}
+.collection{color:var(--violet);font-size:11px;letter-spacing:1.7px;font-weight:750;text-transform:uppercase;margin-bottom:13px}
+h1{font-size:clamp(34px,3.7vw,51px);letter-spacing:-.04em;line-height:1.04}
+.hero{grid-template-columns:1.2fr 1fr;gap:6%}
+.stage,.thumbnails button,.solid,.border,.sort{border-radius:6px}
+.solid{background:var(--violet)}
+.solid:hover{background:var(--ink)}
+.price{font-size:27px}
+.prices span{background:#e0f5ee}
+.stars{color:#d88812}
+.reviews-head{margin-top:35px;padding-top:25px}
+h2{font-size:29px;letter-spacing:-.03em}
+@media(min-width:981px){
+  .gallery{display:flex;flex-direction:row-reverse;gap:17px}
+  .stage{aspect-ratio:1.01}
+  .thumbnails{margin:3px 0 0;flex-direction:column;flex:0 0 79px;gap:15px}
+  .thumbnails button{width:100%;aspect-ratio:1}
+}
+@media(max-width:755px){
+  html{scroll-padding-top:115px}
+  .bar{height:auto}
+  .hero{grid-template-columns:1fr;gap:24px}
+  h2{font-size:22px}
+}

@@ -42,8 +42,13 @@ else
   npx hardhat run scripts/deploy.js --network localhost
 fi
 
-echo "[3/3] Orbit store: http://127.0.0.1:5000/ · Open RAVE from the browser toolbar to analyse reviews."
+echo "[3/3] Orbit: http://127.0.0.1:5000/ · Harbor: http://127.0.0.1:5001/"
+echo "Open RAVE from the browser toolbar to verify on one store and review on the other."
 if curl -fsS --max-time 2 http://127.0.0.1:5000/api/health 2>/dev/null | grep -q 'RAVE'; then
+  if ! curl -fsS --max-time 2 http://127.0.0.1:5001/ 2>/dev/null | grep 'Harbor' >/dev/null; then
+    echo "Restart the Flask process on port 5000 to launch both stores." >&2
+    exit 1
+  fi
   echo "RAVE is already running."
   exit 0
 fi

@@ -46,6 +46,7 @@
         </div>
         <button id="proofInfo" class="plain">View proof details <svg><use href="#chevron-right"/></svg></button>
         <button class="primary" id="toAnalysis">Go to reviews <svg><use href="#arrow-right"/></svg></button>
+        <a class="plain" id="visitStore" target="_blank" rel="noopener" hidden></a>
         <button class="plain" id="reset">Verify another order</button>
       </div>
     </section>
@@ -72,7 +73,7 @@
   </main>
   <footer>
     <span id="mode"><i></i> Local mode</span>
-    <a href="http://127.0.0.1:5000/" target="_blank" rel="noopener">Demo store <svg><use href="#arrow-up-right"/></svg></a>
+    <a id="storeLink" href="http://127.0.0.1:5000/" target="_blank" rel="noopener">Open Orbit <svg><use href="#arrow-up-right"/></svg></a>
   </footer>
   <dialog>
     <button id="dismiss" aria-label="Close"><svg><use href="#x"/></svg></button>
@@ -86,6 +87,7 @@
   <script src="engine/graph.js"></script>
   <script src="engine/rag.js"></script>
   <script src="engine/pipeline.js"></script>
+  <script src="stores.js"></script>
   <script src="zk/zk-gate.js"></script>
   <script src="scans.js"></script>
   <script src="popup.js"></script>

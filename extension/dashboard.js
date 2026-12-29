@@ -49,15 +49,17 @@ function shortHex(s, n = 10) {
 async function showPurchase(scan) {
   $("purchaseStatus").textContent = "Anyone can analyse reviews. Verify this item in the popup to write a review.";
   if (!scan?.demo) return;
-  const key = RAVE_ZK.storageKey(scan.product.id);
-  const zkGate = (await chrome.storage.local.get(key))[key];
-  const valid = zkGate && await RAVE_ZK.verify(zkGate).catch(() => false);
+  const purchases = await RAVE_ZK.verifiedPurchases();
   if (state.analysis !== scan) return;
-  if (valid) {
+  const zkGate = purchases[RAVE_ZK.storageKey(scan.product.gtin)];
+  const reviewer = RAVE_STORES.profile(purchases);
+  if (zkGate) {
     const badge = zkGate.onChain
       ? `Purchase badge #${Number(zkGate.tokenId)} issued`
       : "Verified on this device only. The badge service is offline.";
-    $("purchaseStatus").innerHTML = `<strong>✓ Purchase verified · ${escapeHtml(scan.product.title)}</strong><span>${badge}</span>`;
+    $("purchaseStatus").innerHTML = `<strong>✓ Purchase verified · ${escapeHtml(scan.product.title)}</strong><span>Verified via ${escapeHtml(zkGate.source)} · ${badge}</span>`;
+  } else if (reviewer) {
+    $("purchaseStatus").textContent = `Verified reviewer via ${reviewer.source} · Verify this item to write a review.`;
   }
 }
 
@@ -83,7 +85,7 @@ function renderProducts() {
       <img class="product-image" src="${RAVE_SCANS.image(scan)}" alt="">
       <div class="product-info">
         <div class="product-name">${escapeHtml(p.title)}</div>
-        <div class="product-sub">${escapeHtml(p.category)} · ${s.totalReviews} reviews · ${s.suspiciousCount} flagged</div>
+        <div class="product-sub">${escapeHtml(p.store)} · ${s.totalReviews} reviews · ${s.suspiciousCount} flagged</div>
       </div>
       <div class="product-score">
         <div style="color:var(--${verdictClass(s.verdict)})"><strong>${s.trustScore}</strong></div>
@@ -100,7 +102,7 @@ function selectProduct(result) {
   history.replaceState(null, "", RAVE_SCANS.url(result) + location.hash);
   renderProducts();
   $("analysisSource").textContent = result.analysisId
-    ? `RAVE EXTENSION · ORBIT SCAN #${result.analysisId}` : "RAVE EXTENSION · ON-DEVICE SCAN";
+    ? `RAVE EXTENSION · ${result.product.store.toUpperCase()} SCAN #${result.analysisId}` : "RAVE EXTENSION · ON-DEVICE SCAN";
   state.analysis = result;
   renderAnalysis(result);
   showPurchase(result);
@@ -226,7 +228,7 @@ function renderReviews(r) {
       : `<span class="flag-chip clean">NO FLAGS</span>`;
     return `<tr>
       <td><code>${escapeHtml(x.reviewerHash)}</code><span class="review-author">${escapeHtml(x.author)}</span>
-        ${x.verifiedPurchase == null ? "" : `<span class="buyer-status ${x.verifiedPurchase ? "verified" : ""}">${x.verifiedPurchase ? "✓ Verified purchase" : "Purchase unverified"}</span>`}</td>
+          ${x.verifiedPurchase == null ? "" : `<span class="buyer-status ${x.verifiedPurchase ? "verified" : ""}">${x.verifiedVia ? `✓ Verified via ${escapeHtml(x.verifiedVia)}` : x.verifiedPurchase ? "✓ Verified purchase" : "Purchase unverified"}</span>`}</td>
       <td>${"★".repeat(x.rating)}${"☆".repeat(5 - x.rating)}</td>
       <td class="review-text">${escapeHtml(x.clean_text)}</td>
       <td>${Math.round(x.nlp_risk * 100)}%</td>
@@ -471,8 +473,8 @@ async function checkChain() {
 /* -------------------- ARCHITECTURE PANEL -------------------- */
 
 const ARCH_LAYERS = [
-  { n: "01", title: "Presentation", desc: "Orbit shows public reviews. RAVE's popup and full extension dashboard display the scans, evidence, risk and badge receipts.", tech: ["HTML", "Tailwind CSS", "ethers.js"] },
-  { n: "02", title: "Browser extension", desc: "The popup validates a proof locally before requesting reviews. The content script extracts the visible product and highlights suspicious reviews.", tech: ["Manifest V3", "DOM", "Local NLP"] },
+  { n: "01", title: "Presentation", desc: "Orbit and Harbor display separate listings. RAVE shows the same reviewer badge on both stores and compares their review scores.", tech: ["HTML", "Tailwind CSS", "ethers.js"] },
+  { n: "02", title: "Browser extension", desc: "The content script reads the visible reviews and highlights suspicious ones. Matching barcodes and a verified proof unlock posting across stores.", tech: ["Manifest V3", "DOM", "Local NLP"] },
   { n: "03", title: "Application", desc: "Flask routes the demo's public data to the analysis controller, returns saved results and checks receipts against the contract.", tech: ["/extract", "/analyze", "/results", "/verify"] },
   { n: "04", title: "Review intelligence", desc: "Phase 1 combines language rules with duplicate clusters and posting bursts. A local sentiment transformer is optional.", tech: ["NLP", "NetworkX", "Weighted fusion"] },
   { n: "05", title: "Knowledge & explanation", desc: "Product details and detected signals guide retrieval. The demo uses a cited template, with optional local model generation.", tech: ["LangChain", "FAISS", "Ollama (optional)"] },

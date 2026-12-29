@@ -52,7 +52,8 @@ const RAVE_PIPELINE = (() => {
     };
     return {
       product: {
-        id: product.id || "DEMO", title: RAVE_NLP.scrub(product.title || "Imported Product"),
+        id: product.id, store: product.store, gtin: product.gtin,
+        title: RAVE_NLP.scrub(product.title || "Imported Product"),
         category: product.category || "Imported", image: product.image || "📦", price: product.price || "",
       },
       summary, reviews: enriched, graph,

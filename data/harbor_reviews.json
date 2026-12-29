@@ -1,0 +1,41 @@
+[
+  {
+    "id": "HB-A72",
+    "gtin": "2000000000015",
+    "title": "AeroPulse Wireless Earbuds",
+    "category": "Audio",
+    "price": "₹2,349",
+    "reviews": [
+      {"reviewerId": "h_tara", "verifiedPurchase": true, "author": "Tara S.", "rating": 5, "timestamp": "2026-11-27T14:20:00", "text": "I switch between my tablet and phone a lot. Pairing is quick and the small tips fit well enough for my evening walks."},
+      {"reviewerId": "h_kiran", "verifiedPurchase": true, "author": "Kiran P.", "rating": 4, "timestamp": "2026-11-23T17:21:00", "text": "The case fits in the coin pocket of my jeans. Calls sound clear indoors, though the mic picks up wind at the bus stop."},
+      {"reviewerId": "h_isha", "verifiedPurchase": false, "author": "Isha D.", "rating": 3, "timestamp": "2026-11-14T09:40:00", "text": "Good for podcasts. I still hear the train announcements with noise cancellation turned on, which suits my commute."},
+      {"reviewerId": "h_prem", "verifiedPurchase": true, "author": "Prem K.", "rating": 5, "timestamp": "2026-11-03T18:45:00", "text": "After two months the battery still gets me through a full morning of video calls. The charging cable is quite short."}
+    ]
+  },
+  {
+    "id": "HB-W38",
+    "gtin": "2000000000022",
+    "title": "NovaFit Smart Band",
+    "category": "Fitness",
+    "price": "₹1,899",
+    "reviews": [
+      {"reviewerId": "h_aliya", "verifiedPurchase": true, "author": "Aliya R.", "rating": 4, "timestamp": "2026-11-18T10:18:00", "text": "The screen is easy to read while cycling in daylight. I recharge it every Sunday with the always-on display off."},
+      {"reviewerId": "h_danny", "verifiedPurchase": false, "author": "Danny L.", "rating": 5, "timestamp": "2026-11-15T20:40:00", "text": "BEST EVER!!! BUY NOW!!! LIMITED OFFER!!!"},
+      {"reviewerId": "h_raj", "verifiedPurchase": true, "author": "Raj B.", "rating": 3, "timestamp": "2026-11-12T16:11:00", "text": "My walks are recorded accurately but it often misses the start of a bike ride. The strap is comfortable overnight."},
+      {"reviewerId": "h_rhea", "verifiedPurchase": true, "author": "Rhea Z.", "rating": 4, "timestamp": "2026-11-04T12:50:00", "text": "The silent alarm is strong enough to wake me up without disturbing my partner. Setting it up in the app took a few tries."}
+    ]
+  },
+  {
+    "id": "HB-K16",
+    "gtin": "2000000000039",
+    "title": "BrewMaster Electric Kettle",
+    "category": "Kitchenware",
+    "price": "₹1,249",
+    "reviews": [
+      {"reviewerId": "h_lata", "verifiedPurchase": true, "author": "Lata J.", "rating": 4, "timestamp": "2026-11-25T09:34:00", "text": "Two mugs of tea are ready before my toast pops up. The lid opens wide enough to rinse the inside properly."},
+      {"reviewerId": "h_vish", "verifiedPurchase": false, "author": "Vish A.", "rating": 3, "timestamp": "2026-11-20T10:00:00", "text": "It pours without splashing but it was louder than I expected for a small kitchen."},
+      {"reviewerId": "h_sasha", "verifiedPurchase": true, "author": "Sasha T.", "rating": 5, "timestamp": "2026-11-09T19:45:00", "text": "The base stays put on our counter when I lift the kettle. Even full, it is easy to hold with one hand."},
+      {"reviewerId": "h_amay", "verifiedPurchase": true, "author": "Amay N.", "rating": 5, "timestamp": "2026-11-01T08:20:00", "text": "I use it twice a day for coffee. A quick rinse with vinegar removed the limescale after three weeks."}
+    ]
+  }
+]

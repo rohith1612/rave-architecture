@@ -62,6 +62,10 @@ div[role=status].error:not(:empty){background:#fff0f1;color:#ae1d35}
 .confirmation div{display:flex;gap:10px;align-items:center;text-align:left;color:#225445;font-size:13px;font-weight:550}
 .confirmation svg{color:var(--good)}
 #reset{color:var(--sub);font-weight:500;margin-block:14px 6px}
+#visitStore{background:#f2efff;padding:11px;border-radius:10px}
+#visitStore:hover{background:#eae5ff}
+#verified:has(#visitStore:not([hidden])) .stamp{width:56px;height:56px;margin:0 auto 12px}
+#verified:has(#visitStore:not([hidden])) p{margin-bottom:12px}
 #privacyHelp{font-size:12px;margin-bottom:5px}
 #orderHint{margin-bottom:14px}
 #zkNote:not(:empty){margin-top:8px;padding:7px 9px}

@@ -11,6 +11,7 @@ const EXT = path.join(ROOT, 'extension');
 const PROFILE = fs.mkdtempSync(path.join(require('os').tmpdir(), 'rave-ext-'));
 const capture = process.argv.includes('--capture');
 const STORE = 'http://127.0.0.1:5000/';
+const HARBOR = 'http://127.0.0.1:5001/';
 const CHROME = process.env.CHROME || (fs.existsSync('/usr/lib/chromium/chromium') ? '/usr/lib/chromium/chromium' : 'chromium');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -224,10 +225,75 @@ async function check(checkLab) {
     await popup.evaluate('$("proofInfo").click()');
     assert.match(await popup.evaluate('$("zkDetails").textContent'), /Groth16 proofValid.*On-chain badge/);
     await shot(popup, '05a-proof');
-    await popup.evaluate('$("dismiss").click(); $("toAnalysis").click()');
+    await popup.evaluate('$("dismiss").click()');
     console.log('✓ Orbit receipt verified, purchase badge issued, technical details available on request');
     assert(!await popup.evaluate(`stored().then(s => JSON.stringify(s).includes('${order}'))`));
     await store.evaluate('document.querySelector("#shopDialog").close()');
+
+    // A real second origin, a different SKU and a different set of reviews. No second proof or mint.
+    const orbitBadge = await popup.evaluate('({token:gate.tokenId, gtin:page.product.gtin, key:purchaseKey(), tx:gate.txHash})');
+    const issued = async () => (await (await fetch(STORE + 'api/verification/status')).json()).badgesIssued;
+    const countBefore = await issued();
+    await store.evaluate('window.scrollTo({top:0,behavior:"instant"})');
+    await waitFor(() => store.evaluate('!!document.querySelector("[data-rave-reviewer=item]")'), 'Orbit reviewer badge');
+    await shot(store, '13-orbit-reviewer');
+    await popup.evaluate('setTimeout(()=>$("visitStore").click(), 10)');
+    const second = await waitFor(async () => (await targets()).find(t => t.url.startsWith(HARBOR)), 'Harbor tab');
+    const harbor = await cdp(second.webSocketDebuggerUrl);
+    await harbor.send('Emulation.setDeviceMetricsOverride', {width:1440,height:900,deviceScaleFactor:capture ? 1.5 : 1,mobile:false});
+    await harbor.send('Emulation.setEmulatedMedia', {features: [{name: 'prefers-reduced-motion', value: 'reduce'}]});
+    await waitFor(() => harbor.evaluate(`document.querySelector("[data-rave-reviewer=item]")?.innerText.includes("Verified via Orbit")`),
+      'automatic cross-site badge before toolbar click', 6000);
+    assert(await harbor.evaluate(`location.origin !== "${STORE.slice(0,-1)}" &&
+      document.querySelector("[data-rave-reviewer]").innerText.includes("#${orbitBadge.token}") &&
+      !document.body.innerText.includes("${order}") && !document.body.innerText.includes("${orbitBadge.tx}")`));
+    await shot(harbor, '14-harbor-reviewer');
+    await closePopup();
+    await openPopup();
+    assert(await popup.evaluate(`page.product.store === "Harbor" && page.product.id !== "P1001" &&
+      page.product.gtin === "${orbitBadge.gtin}" && gate.txHash === "${orbitBadge.tx}" &&
+      $("gatePill").textContent.includes("Verified via Orbit")`));
+    await popup.evaluate('analyse()');
+    const harborScore = await popup.evaluate(`RAVE_SCANS.list().then(s => {
+      if (s[0].product.store !== "Harbor" || s[0].reviews.length !== 4 || s[1].product.store !== "Orbit" ||
+          s[1].reviews.length !== 10) throw new Error("Listings mixed across stores");
+      return s[0].summary.trustScore;
+    })`);
+    await shot(popup, '15-harbor-scan');
+    await popup.evaluate('$("writeBtn").click()');
+    assert(await popup.evaluate('!$("compose").hidden && $("writingFor").textContent.includes("Verified via Orbit")'));
+    await popup.evaluate(`$("reviewText").value="The earbuds stayed in place through a long run, but the case scratches easily."; $("postReview").click()`);
+    await waitFor(() => popup.evaluate('!busy && document.querySelector(".count")?.textContent.includes("of 5 reviews")'), 'Harbor post');
+    assert(await harbor.evaluate(`document.querySelector("[data-mine] .reviewer").innerText.includes("Verified via Orbit") &&
+      document.querySelector("[data-mine] .reviewer").innerText.includes("#${orbitBadge.token}")`));
+    assert.equal(await issued(), countBefore);
+    await harbor.evaluate('document.querySelector(".reviews-head").scrollIntoView({behavior:"instant"})');
+    await shot(harbor, '16-harbor-review');
+    await popup.evaluate('showDashboard()');
+    await shot(popup, '17-cross-site-dashboard');
+    console.log(`✓ Same badge #${orbitBadge.token} on Orbit and Harbor · matching barcode · independent scores 52 and ${harborScore} · cross-site review with no new mint`);
+
+    // Change the live page alone, leaving both the fixtures and server unchanged.
+    await harbor.evaluate(`document.querySelector("[data-mine] .review-text").textContent = "BUY NOW!!! AMAZING PRODUCT!!! BEST EVER!!!"`);
+    await popup.evaluate('$("analysisTab").click(); analyse()');
+    assert(await harbor.evaluate('!!document.querySelector("[data-mine][data-rave-highlight=suspicious]")'));
+    assert(await popup.evaluate('RAVE_SCANS.list().then(s=>s[0].reviews[0].clean_text.startsWith("BUY NOW"))'));
+    console.log('✓ Re-scanning reads edited review text from the live DOM and flags the new language');
+    await closePopup();
+    await harbor.evaluate('window.scrollTo({top:0,behavior:"instant"});document.querySelectorAll("[data-tab]")[1].click()');
+    await waitFor(() => harbor.evaluate(`document.querySelector("[data-rave-reviewer=profile]")?.innerText.includes("#${orbitBadge.token}")`),
+      'portable reviewer identity on a different item');
+    await shot(harbor, '18-harbor-other-item');
+    await openPopup();
+    await popup.evaluate('$("writeBtn").click()');
+    assert(await popup.evaluate('!gate && !$("zkCard").hidden && $("postReview").disabled && $("compose").hidden'));
+    console.log('✓ Other Harbor listing shows reviewer badge but requires its own purchase proof');
+    await closePopup();
+    errors.push(...harbor.errors);
+    harbor.close();
+    await browser.send('Target.closeTarget', {targetId:second.id});
+    await store.send('Page.bringToFront');
+    await openPopup();
 
     // 4) Re-scan all three products; each scan records purchase status, score and cited reasons.
     const expected = { P1001: [52, 'Caution', 4], P1002: [42, 'Suspicious', 5], P1003: [97, 'Trusted', 0] };
@@ -313,6 +379,8 @@ async function check(checkLab) {
     assert(await popup.evaluate('document.querySelector(".mine").textContent.includes("Suspicious")'));
     assert(await store.evaluate(`document.querySelector('[data-mine][data-verified-purchase=true][data-rave-highlight=suspicious] .rave-hl-badge')
       ?.textContent.includes("Promotional language")`));
+    assert(await store.evaluate(`document.querySelector("[data-mine] .reviewer").innerText.includes("Verified reviewer #${orbitBadge.token}")`),
+      'a second purchase keeps the original reviewer identity');
     const scan = await popup.evaluate('RAVE_SCANS.list().then(scans=>scans[0])');
     const saved = await (await fetch(`${STORE}results?id=${scan.analysisId}`)).json();
     assert(saved.reviews[0].verifiedPurchase && saved.reviews[0].verdict === 'Suspicious');
@@ -336,7 +404,7 @@ async function check(checkLab) {
     await store.send('Page.reload');
     await waitFor(() => store.evaluate('document.readyState === "complete" && document.querySelectorAll("[data-product-section]:not([hidden]) .review").length === 10'), 'store reload');
     await openPopup();
-    await worker.evaluate(`(async()=>{const key="purchase:P1001", zkGate=(await chrome.storage.local.get(key))[key];
+    await worker.evaluate(`(async()=>{const key="${orbitBadge.key}", zkGate=(await chrome.storage.local.get(key))[key];
       zkGate.publicSignals[0]=zkGate.commitment=(BigInt(zkGate.commitment)+1n).toString();
       await chrome.storage.local.set({[key]:zkGate});})()`);
     await waitFor(() => popup.evaluate('!gate && !!$("zkNote").textContent'), 'tampered proof rejection');
@@ -345,6 +413,34 @@ async function check(checkLab) {
     assert(await popup.evaluate('$("compose").hidden'), 'tampered proof still blocks posting');
     assert.equal(await popup.evaluate('$("analyseBtn").disabled'), false, 'tampered proof does not block analysis');
     console.log('✓ Tampered saved proof rejected: posting stays locked, analysis remains available');
+
+    // Test the reverse direction with a multi-item checkout and the chain offline.
+    await closePopup();
+    await worker.evaluate('chrome.storage.local.clear()'); // Disposable Chromium profile.
+    await store.send('Page.navigate', {url: HARBOR});
+    await waitFor(() => store.evaluate(`document.readyState === "complete" && document.title.endsWith("· Harbor")`), 'Harbor checkout');
+    await store.evaluate(`document.querySelector(".buy").click(); document.querySelectorAll("[data-tab]")[1].click();
+      document.querySelector("[data-product-section]:not([hidden]) .buy").click();
+      document.querySelector("#openCart").click(); document.querySelector("#shopDialog .solid").click()`);
+    await openPopup();
+    assert.equal(await popup.evaluate('$("orderSource").textContent'), 'Harbor receipt');
+    await popup.send('Network.enable');
+    await popup.send('Network.setBlockedURLs', {urls:['http://127.0.0.1:8545/*']});
+    await popup.evaluate('$("zkTab").click(); $("proveBtn").click()');
+    await waitFor(() => popup.evaluate('gate?.source==="Harbor" && !gate.onChain && gate.items.length===2'), 'Harbor two-item proof');
+    const destination = await popup.evaluate('$("visitStore").href');
+    assert(destination.startsWith(STORE));
+    await closePopup();
+    await store.send('Page.navigate', {url:destination});
+    await waitFor(() => store.evaluate(`document.querySelector("[data-rave-reviewer=item]")?.innerText.includes("Verified via Harbor") &&
+      document.querySelector("[data-product-section]:not([hidden])").dataset.productId === "P1002"`), 'Orbit deep link to non-default product');
+    await openPopup();
+    assert(await popup.evaluate('gate?.source==="Harbor" && $("gatePill").textContent.includes("This device only")'));
+    await closePopup();
+    await store.evaluate('document.querySelector("[data-tab=P1001]").click()');
+    await openPopup();
+    assert(await popup.evaluate('gate?.source==="Harbor"'));
+    console.log('✓ Harbor → Orbit: both items on a single receipt verified locally, including a non-default product');
     const allErrors = [...errors, ...store.errors, ...popup.errors, ...worker.errors];
     if (allErrors.length) {
       console.log('\nBrowser errors:');

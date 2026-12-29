@@ -14,8 +14,8 @@ loadIcons().catch(() => {}); // Text controls remain usable even if icons are un
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c =>
   ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c]));
 const short = value => `${String(value).slice(0, 9)}…${String(value).slice(-6)}`;
-let gate, tabId, page, rating, writingFor, writingIntent = false, busy = false;
-const purchaseKey = () => RAVE_ZK.storageKey(page?.demo ? page.product.id : null);
+let gate, reviewer, tabId, page, rating, writingFor, writingIntent = false, busy = false;
+const purchaseKey = () => RAVE_ZK.storageKey(page?.demo ? page.product.gtin : null);
 
 async function send(type, data = {}) {
   const message = {type, ...data};
@@ -63,7 +63,7 @@ function resetResult() {
 async function showDashboard() {
   const scans = await RAVE_SCANS.list();
   const totals = [
-    ["Products", scans.length],
+    ["Listings", scans.length],
     ["Reviews", scans.reduce((n, s) => n + s.summary.totalReviews, 0)],
     ["Suspicious", scans.reduce((n, s) => n + s.summary.suspiciousCount, 0)],
   ];
@@ -73,7 +73,7 @@ async function showDashboard() {
       const {product, summary: s} = scan;
       return `<a class="scan-row" href="${RAVE_SCANS.url(scan)}" target="_blank" rel="noopener">
         <img src="${RAVE_SCANS.image(scan)}" alt=""><span>${esc(product.title)}
-        <small>${esc(s.verdict)} · ${s.suspiciousCount} of ${s.totalReviews} suspicious</small></span>
+        <small>${esc(product.store)} · ${esc(s.verdict)} · ${s.suspiciousCount}/${s.totalReviews} suspicious</small></span>
         <strong style="color:${signals[s.verdict]}">${s.trustScore}</strong>${icon("chevron-right")}</a>`;
     }).join("")}` : `<p>Analyse reviews on a product page to compare your latest scans here.</p>`;
   screen("dashboardCard");
@@ -81,7 +81,7 @@ async function showDashboard() {
 
 function fillOrder(receipt) {
   $("orderInput").value = RAVE_ZK.issueOrder(receipt);
-  $("orderSource").textContent = receipt ? "Orbit receipt" : "Sample order";
+  $("orderSource").textContent = receipt ? `${page.product.store} receipt` : "Sample order";
   $("orderHint").textContent = receipt
     ? `We found a receipt for ${page.product.title}. Verify it to write a review.`
     : `Try a sample order${page?.demo ? ` for ${page.product.title}` : ""}. No payment needed.`;
@@ -93,13 +93,16 @@ function setGate(bundle) {
   $("verified").hidden = !gate;
   $("postReview").disabled = !gate;
   $("gatePill").classList.toggle("good", Boolean(gate));
+  const via = gate && page?.demo && gate.source !== page.product.store ? `Verified via ${gate.source}` : "Verified purchase";
   $("gatePill").innerHTML = gate
-    ? `${icon("badge-check")} Verified purchase · ${gate.onChain ? `Badge #${Number(gate.tokenId)}` : "This device only"} ${icon("chevron-right")}`
+    ? `${icon("badge-check")} ${esc(via)} · ${gate.onChain ? `Badge #${Number(gate.tokenId)}` : "This device only"} ${icon("chevron-right")}`
+    : reviewer ? `${icon("badge-check")} Verified reviewer${reviewer.onChain ? ` #${Number(reviewer.tokenId)}` : ""} · No proof needed to scan ${icon("chevron-right")}`
     : `${icon("eye")} Browsing freely · No proof needed ${icon("chevron-right")}`;
+  $("visitStore").hidden = !page?.demo || !gate;
   if (gate) {
     $("orderInput").value = "";
     $("unlocked").textContent = page?.demo
-      ? `You can now review ${page.product.title}.`
+      ? `Verified via ${gate.source}. You can review ${page.product.title} on both stores.`
       : "Your verified purchase is ready. Review analysis stays open on every product page.";
     $("receipt").textContent = gate.onChain
       ? `Purchase badge #${gate.tokenId} issued`
@@ -117,15 +120,23 @@ async function stored() {
 }
 
 async function restore(value) {
-  const valid = value && await RAVE_ZK.verify(value).catch(() => false);
-  setGate(valid ? value : null);
+  let valid;
+  if (page?.demo) {
+    const purchases = await RAVE_ZK.verifiedPurchases();
+    reviewer = RAVE_STORES.profile(purchases);
+    valid = purchases[purchaseKey()];
+  } else if (value && await RAVE_ZK.verify(value).catch(() => false)) {
+    valid = value;
+  }
+  setGate(valid || null);
   if (value && !valid) note("zkNote", "We couldn’t confirm your previous purchase. Please verify a new sample order.", true);
   if (!valid && !$("compose").hidden) screen("zkCard");
 }
 
 async function authorised() {
   const current = await stored();
-  if (gate && current?.commitment === gate.commitment && await RAVE_ZK.verify(current).catch(() => false)) return true;
+  if (gate && current?.commitment === gate.commitment && current.source === gate.source &&
+      current.items?.includes(page.product.gtin) && await RAVE_ZK.verify(current).catch(() => false)) return true;
   await restore(current);
   return false;
 }
@@ -133,9 +144,12 @@ async function authorised() {
 async function resetGate() {
   if (busy) return;
   writingIntent = false;
-  await chrome.storage.local.remove(purchaseKey());
-  setGate(null);
-  screen("zkCard");
+  busy = true;
+  try {
+    await chrome.storage.local.remove(purchaseKey());
+    await restore(null);
+    screen("zkCard");
+  } finally { busy = false; }
 }
 
 $("verifyForm").onsubmit = async event => {
@@ -152,10 +166,12 @@ $("verifyForm").onsubmit = async event => {
     const bundle = await RAVE_ZK.prove(order);
     button.querySelector("span").textContent = "Checking for a purchase badge…";
     const chain = await RAVE_ZK.verifyOnChain(bundle);
-    const verified = {...bundle, ...chain, verified: true, verifiedAt: Date.now()};
-    const keys = order === page?.receipt ? page.items.map(RAVE_ZK.storageKey) : [purchaseKey()];
+    const items = page?.demo ? (order === page.receipt ? page.items : [page.product.gtin]) : [];
+    const verified = {...bundle, ...chain, verified: true, verifiedAt: Date.now(), items,
+      source: page?.demo ? page.product.store : null};
+    const keys = items.length ? items.map(RAVE_ZK.storageKey) : [purchaseKey()];
     await chrome.storage.local.set(Object.fromEntries(keys.map(key => [key, verified])));
-    setGate(verified);
+    await restore(verified);
     screen("zkCard");
     if (chain.onChain && page?.demo) api("/verify", {txHash: chain.txHash}).catch(() => {});
     if (writingIntent && page?.demo && !page.posted) {
@@ -217,7 +233,7 @@ async function analyse() {
   $("result").innerHTML = '<p>Reading public reviews…</p>';
   try {
     const payload = await send("RAVE_EXTRACT");
-    if (!payload?.reviews?.length) throw new Error("No public reviews here. Open a product in the demo store.");
+    if (!payload?.reviews?.length) throw new Error("No public reviews found. Load the reviews and scan again.");
     const result = await RAVE_PIPELINE.run(payload.product, payload.reviews);
     const scan = await RAVE_SCANS.save(result, payload.demo);
     const reviews = result.reviews.map(r => {
@@ -231,12 +247,12 @@ async function analyse() {
     renderResult(scan);
     await chrome.action.setBadgeText({text: String(result.summary.trustScore), tabId});
 
-    // Only the local demo store participates in the diagram's API/SQLite flow.
+    // Only the two local demo stores participate in the API/SQLite flow.
     // A regular store never sends reviews to a server.
     if (payload.demo) {
       try {
-        const publicReviews = result.reviews.map(({author, rating, timestamp, text, reviewerHash, verifiedPurchase}) =>
-          ({author, rating, timestamp, text, reviewerId: reviewerHash, verifiedPurchase}));
+        const publicReviews = result.reviews.map(({author, rating, timestamp, text, reviewerHash, verifiedPurchase, verifiedVia}) =>
+          ({author, rating, timestamp, text, reviewerId: reviewerHash, verifiedPurchase, verifiedVia}));
         const {analysisId} = await api("/extract", {product: payload.product, reviews: publicReviews});
         const saved = await api(`/results?id=${analysisId}`);
         if (saved.summary.trustScore === result.summary.trustScore && saved.product.id === result.product.id) {
@@ -265,12 +281,13 @@ function compose() {
   if (!gate) {
     writingIntent = true;
     screen("zkCard");
-    note("zkNote", "Verify a purchase to post. Anyone can analyse reviews.");
+    note("zkNote", reviewer ? "Your reviewer badge travels with you. Verify a purchase of this item to post."
+      : "Verify a purchase to post. Anyone can analyse reviews.");
     return;
   }
   writingIntent = false;
   writingFor = page.product.id;
-  $("writingFor").textContent = page.product.title;
+  $("writingFor").textContent = `${page.product.title} on ${page.product.store} · Verified via ${gate.source}`;
   $("reviewText").value = "";
   note("postNote", "");
   selectRating(5);
@@ -286,7 +303,8 @@ $("compose").onsubmit = async event => {
   busy = $("postReview").disabled = true;
   try {
     if (!await authorised()) return;
-    const res = await send("RAVE_POST", {text, rating, productId: writingFor});
+    const res = await send("RAVE_POST", {text, rating, productId: writingFor, gtin: page.product.gtin,
+      source: gate.source, tokenId: reviewer.onChain ? reviewer.tokenId : null});
     if (res.error) return note("postNote", res.error, true);
   } catch {
     return note("postNote", "Couldn’t post. Reopen RAVE on the product page and try again.", true);
@@ -314,6 +332,7 @@ $("proofInfo").onclick = () => {
   if (!gate) return;
   const rows = [["Groth16 proof", `Valid · ${gate.localMs} ms`], ["Commitment", short(gate.commitment)],
     ["Nullifier", short(gate.nullifier)]];
+  if (page?.demo) rows.push(["Purchase source", gate.source], ["Product barcode", page.product.gtin]);
   if (gate.onChain) rows.push(["On-chain badge", `#${gate.tokenId} · Block ${gate.blockNumber}`],
     ["Transaction", short(gate.txHash)]);
   explain(`<h1>Proof details</h1>
@@ -323,9 +342,10 @@ $("proofInfo").onclick = () => {
 };
 $("about").onclick = () => explain(`<h1>How it works</h1>
   <p><b>1 · Analyse freely.</b> Scan public reviews before buying for copied text, sales pitches and unusual posting patterns. Select a reason to see the evidence.</p>
-  <p><b>2 · Verify a purchase.</b> Use the sample order or open RAVE with an Orbit receipt on screen. Your order number stays on this device. This unlocks posting a verified review.</p>
-  <p><b>3 · Dashboard.</b> Compare your last three listings. Only Orbit’s public reviews sync to the local demo service.</p>
-  <a href="${server}/" target="_blank" rel="noopener">Open demo store ${icon("arrow-up-right")}</a>`);
+  <p><b>2 · Verify a purchase.</b> Use a sample order or open RAVE with a receipt on screen. Your order number stays on this device.</p>
+  <p><b>3 · Take your badge with you.</b> Your reviewer badge appears on both stores. Matching product barcodes unlock posting. Each store’s reviews are scored separately.</p>
+  <a href="${server}/" target="_blank" rel="noopener">Open Orbit ${icon("arrow-up-right")}</a>
+  <a href="${RAVE_STORES.listing("Harbor")}" target="_blank" rel="noopener">Open Harbor ${icon("arrow-up-right")}</a>`);
 $("dismiss").onclick = () => document.querySelector("dialog").close();
 $("result").onclick = e => {
   const item = RAVE_KB.find(k => k.id === e.target.closest("[data-source]")?.dataset.source);
@@ -347,9 +367,15 @@ async function init() {
   tabId = tab?.id;
   if (tabId && /^https?:/.test(tab.url)) {
     try {
-      await chrome.scripting.executeScript({target: {tabId}, files: ["content.js"]});
+      await chrome.scripting.executeScript({target: {tabId}, files: ["stores.js", "content.js"]});
       page = await send("RAVE_PRODUCT");
     } catch { /* Browser-restricted tabs can still open the dashboard. */ }
+  }
+  if (page?.demo) {
+    const other = RAVE_STORES.other(page.product.store);
+    $("storeLink").href = $("visitStore").href = RAVE_STORES.listing(other, page.product.gtin);
+    $("storeLink").innerHTML = `Open ${other} ${icon("arrow-up-right")}`;
+    $("visitStore").innerHTML = `View this item on ${other} ${icon("arrow-up-right")}`;
   }
   resetResult();
   if (page?.scanId) {
@@ -359,8 +385,9 @@ async function init() {
   await restore(await stored());
   screen("analysisCard");
   chrome.storage.onChanged.addListener((changes, area) => {
-    const change = changes[purchaseKey()];
-    if (area === "local" && change && !busy) restore(change.newValue);
+    if (area === "local" && !busy && Object.keys(changes).some(key => key.startsWith("purchase:"))) {
+      stored().then(restore);
+    }
   });
 }
 init().catch(() => {

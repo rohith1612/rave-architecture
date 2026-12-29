@@ -1,6 +1,7 @@
 [
   {
     "id": "P1001",
+    "gtin": "2000000000015",
     "title": "AeroPulse Wireless Earbuds",
     "category": "Electronics",
     "image": "🎧",
@@ -20,6 +21,7 @@
   },
   {
     "id": "P1002",
+    "gtin": "2000000000022",
     "title": "NovaFit Smart Band",
     "category": "Wearables",
     "image": "⌚",
@@ -38,6 +40,7 @@
   },
   {
     "id": "P1003",
+    "gtin": "2000000000039",
     "title": "BrewMaster Electric Kettle",
     "category": "Home & Kitchen",
     "image": "🫖",

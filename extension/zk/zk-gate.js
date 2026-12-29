@@ -7,8 +7,8 @@ const RAVE_ZK = (() => {
   const orderTag = id => String(poseidon2(orderField(id), APP_SECRET));
   const samples = ["88421", "90155", "77310", "64208"].map(n => orderTag(`ORD-2026-${n}`));
   let issuedTag, verificationKey;
-  // Orbit simulates the order-to-item association locally, outside the proof.
-  const storageKey = productId => `purchase:${productId || "sample"}`;
+  // Store-specific SKUs differ. The demo receipt associates one order with one or more GTINs.
+  const storageKey = gtin => `purchase:${gtin || "sample"}`;
 
   function issueOrder(receipt) {
     const order = /^ORD-2026-\d{6}$/.test(receipt) ? receipt
@@ -22,6 +22,20 @@ const RAVE_ZK = (() => {
         bundle.commitment !== bundle.publicSignals[0] || bundle.nullifier !== bundle.publicSignals[1]) return false;
     verificationKey ??= await (await fetch(asset("vendor/zk/verification_key.json"))).json();
     return snarkjs.groth16.verify(verificationKey, bundle.publicSignals, bundle.proof);
+  }
+
+  async function verifiedPurchases() {
+    const saved = await chrome.storage.local.get(null);
+    const checked = {};
+    for (const [key, bundle] of Object.entries(saved)) {
+      const gtin = key.match(/^purchase:(\d{13})$/)?.[1];
+      if (!gtin || !Array.isArray(bundle?.items) || !bundle.items.includes(gtin) || !RAVE_STORES.supported(bundle.source)) continue;
+      if (await verify(bundle).catch(() => false)) checked[key] = bundle;
+    }
+    // A store can show the checked badge again on navigation within this session.
+    // The worker compares each cached record to the current proof before using it.
+    await chrome.storage.session.set({checkedPurchases: checked});
+    return checked;
   }
 
   async function prove(id) {
@@ -79,5 +93,5 @@ const RAVE_ZK = (() => {
     } finally { provider.destroy(); }
   }
 
-  return {issueOrder, prove, verify, verifyOnChain, storageKey};
+  return {issueOrder, prove, verify, verifyOnChain, storageKey, verifiedPurchases};
 })();
