@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RAVE · Review Analyser</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img class="brand" src="assets/logo.svg" alt="">
+    <div class="wordmark">RAVE<small>Reputation Architecture Verified Evidence</small></div>
+    <button id="about" aria-label="How it works" title="How it works"><svg><use href="#circle-help"/></svg></button>
+    <button id="close" aria-label="Close RAVE"><svg><use href="#x"/></svg></button>
+  </header>
+  <nav aria-label="Tools">
+    <button id="analysisTab" aria-pressed="true"><svg><use href="#scan-line"/></svg> Reviews</button>
+    <button id="zkTab" aria-pressed="false"><svg><use href="#shield-check"/></svg> Verify</button>
+    <button id="dashboardTab" aria-pressed="false"><svg><use href="#layout-dashboard"/></svg> Dashboard</button>
+  </nav>
+  <main>
+    <div id="loading" role="status">Reading current listing…</div>
+    <section id="zkCard" hidden>
+      <form id="verifyForm">
+        <img class="vault" alt="" src="assets/vault.svg">
+        <h1>Verify your purchase</h1>
+        <p id="orderHint">Review analysis is open to everyone. Verify a sample order to write your own review — no payment needed.</p>
+        <label for="orderInput">Order number <span id="orderSource">Sample order</span></label>
+        <div class="input">
+          <input id="orderInput" maxlength="70" placeholder="Enter an order number" spellcheck="false" autocomplete="off" required aria-describedby="orderHint zkNote">
+          <button type="button" id="newOrder"><svg><use href="#refresh-cw"/></svg>New sample</button>
+        </div>
+        <div role="status" id="zkNote"></div>
+        <button class="primary" id="proveBtn" type="submit" disabled><svg><use href="#shield-check"/></svg><span aria-live="polite">Verify purchase privately</span></button>
+        <div class="private"><svg><use href="#lock-keyhole"/></svg>Your order number stays on this device.</div>
+        <button id="privacyHelp" class="plain" type="button">How does this keep my order private?</button>
+      </form>
+      <div id="verified" hidden>
+        <div class="stamp success"><svg><use href="#shield-check"/></svg></div>
+        <h1 role="status">Purchase verified</h1>
+        <p id="unlocked"></p>
+        <div class="confirmation">
+          <div><svg><use href="#lock-keyhole"/></svg>Order number kept private</div>
+          <div><svg><use href="#badge-check"/></svg><span id="receipt"></span></div>
+        </div>
+        <button id="proofInfo" class="plain">View proof details <svg><use href="#chevron-right"/></svg></button>
+        <button class="primary" id="toAnalysis">Go to reviews <svg><use href="#arrow-right"/></svg></button>
+        <button class="plain" id="reset">Verify another order</button>
+      </div>
+    </section>
+    <section id="analysisCard" hidden>
+      <button id="gatePill" class="status"></button>
+      <div id="result" aria-live="polite"></div>
+      <button class="primary" id="analyseBtn" disabled><svg><use href="#scan-line"/></svg><span>Analyse reviews</span></button>
+      <button class="plain" id="writeBtn" hidden><svg><use href="#pencil-line"/></svg>Write a review</button>
+    </section>
+    <section id="dashboardCard" hidden>
+      <h1>Scan dashboard</h1>
+      <div id="scanHistory"></div>
+      <a id="dashboard" class="primary" href="dashboard.html" target="_blank" rel="noopener">Open full dashboard <svg><use href="#arrow-up-right"/></svg></a>
+    </section>
+    <form id="compose" hidden>
+      <button class="back" id="cancelWrite" type="button"><svg><use href="#arrow-left"/></svg> Back</button>
+      <h1>Write a review</h1>
+      <p id="writingFor"></p>
+      <div id="rating" aria-label="Star rating"></div>
+      <textarea id="reviewText" placeholder="What was your experience?" aria-label="Your review" minlength="10" maxlength="1000" rows="5" required></textarea>
+      <button class="primary" id="postReview" disabled>Post demo review</button>
+      <div role="status" id="postNote"></div>
+    </form>
+  </main>
+  <footer>
+    <span id="mode"><i></i> Local mode</span>
+    <a href="http://127.0.0.1:5000/" target="_blank" rel="noopener">Demo store <svg><use href="#arrow-up-right"/></svg></a>
+  </footer>
+  <dialog>
+    <button id="dismiss" aria-label="Close"><svg><use href="#x"/></svg></button>
+    <div id="dialogBody"></div>
+  </dialog>
+  <script src="vendor/poseidon.js"></script>
+  <script src="vendor/snarkjs.min.js"></script>
+  <script src="vendor/ethers.umd.min.js"></script>
+  <script src="engine/kb.js"></script>
+  <script src="engine/nlp.js"></script>
+  <script src="engine/graph.js"></script>
+  <script src="engine/rag.js"></script>
+  <script src="engine/pipeline.js"></script>
+  <script src="zk/zk-gate.js"></script>
+  <script src="scans.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

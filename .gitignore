@@ -1,0 +1,17 @@
+node_modules/
+.venv/
+bin/
+contracts/artifacts/
+contracts/cache/
+zk-circuit/build/
+data/*.db*
+models/tinybert/
+dashboard/vendor/
+dashboard/dashboard-utilities.css
+demo/RAVE-extension/
+.env
+.env.*
+.logs/
+/RAVE-project.zip
+**/__pycache__/
+*.pyc

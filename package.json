@@ -1,0 +1,30 @@
+{
+  "name": "rave-mvp",
+  "version": "0.1.0",
+  "description": "RAVE — Reputation Architecture Verified Evidence. Review analysis and private purchase verification in a Chromium extension.",
+  "type": "commonjs",
+  "scripts": {
+    "build:ui": "node scripts/gen-icons.js && node scripts/gen-store-page.js && node scripts/gen-extension-kb.js && tailwindcss -i dashboard/utilities.src.css --content extension/dashboard.html -o extension/dashboard-utilities.css --minify",
+    "check:extension": "node scripts/extension-check.js",
+    "zk:setup": "bash zk-circuit/setup.sh",
+    "zk:test": "node zk-circuit/selftest.js",
+    "node": "hardhat node",
+    "compile": "hardhat compile",
+    "deploy": "hardhat run scripts/deploy.js --network localhost",
+    "e2e": "node scripts/e2e-test.js",
+    "start": "bash scripts/start-all.sh"
+  },
+  "dependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "circomlib": "^2.0.5",
+    "circomlibjs": "^0.2.0",
+    "ethers": "^6.18.0",
+    "hardhat": "^2.30.0",
+    "snarkjs": "^0.7.5",
+    "solc": "0.8.26"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.96.0",
+    "tailwindcss": "^3.4.19"
+  }
+}

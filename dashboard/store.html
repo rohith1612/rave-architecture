@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Orbit · Shop</title>
+  <link rel="icon" href="/assets/orbit.svg">
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/store.css">
+  <script src="/store.js" defer></script>
+</head>
+<body>
+  <header><div class="container bar">
+    <a class="brand" href="/"><img src="/assets/orbit.svg" width="38" height="38" alt="">Orbit</a>
+    <nav aria-label="Shop by category"><button data-tab="P1001" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#headphones"/></svg>Audio</button><button data-tab="P1002" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#watch"/></svg>Wearables</button><button data-tab="P1003" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#coffee"/></svg>Home &amp; Kitchen</button></nav>
+    <div class="tools">
+      <button id="openSearch" aria-label="Search products"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg></button>
+      <button id="openFavourites" aria-label="Favourites"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg></button>
+      <button id="openCart" aria-label="Shopping cart"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#shopping-bag"/></svg><span id="bagCount" hidden></span></button>
+    </div>
+  </div></header>
+  <main class="container">
+    <div class="breadcrumb"><a href="/">Shop</a><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"/></svg><span id="category"></span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"/></svg><span id="current"></span></div>
+    <section data-product-section data-product-id="P1001" data-product-category="Electronics"
+      data-category="Audio" data-model="buds" data-color="black" data-price="2499" >
+    <div class="hero">
+      <div class="gallery">
+        <button class="stage" aria-label="Enlarge product image">
+          <img class="main-shot" alt="AeroPulse Wireless Earbuds" src="/assets/buds-black-0.webp">
+          <span class="expand"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#maximize-2"/></svg></span>
+        </button>
+        <div class="thumbnails"><button data-view="0" aria-pressed="true" aria-label="Earbuds and charging case"><img alt="" src="/assets/buds-black-0.webp"></button><button data-view="1" aria-pressed="false" aria-label="Earbuds"><img alt="" src="/assets/buds-black-1.webp"></button><button data-view="2" aria-pressed="false" aria-label="Open case"><img alt="" src="/assets/buds-black-2.webp"></button><button data-view="3" aria-pressed="false" aria-label="Fit"><img alt="" src="/assets/buds-black-3.webp"></button></div>
+      </div>
+      <div class="info">
+        <h1 data-product-title>AeroPulse Wireless Earbuds</h1>
+        <div class="rating"><span class="stars" aria-label="4 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span><b>4.3</b><span></span>
+          <a href="#reviews-P1001">10 reviews</a></div>
+        <div class="prices"><strong class="price">₹2,499</strong><del>₹3,999</del>
+          <span>38% off</span></div>
+        <p class="description">Immersive sound with active noise cancellation, Bluetooth 5.3 and up to 32 hours of playback.</p>
+        <div class="choice">Colour: <span>Midnight Black</span></div>
+        <div class="swatches"><button title="Midnight Black" aria-label="Midnight Black" data-shade="black" style="--swatch:#24252a" aria-pressed="true"></button><button title="Soft Ivory" aria-label="Soft Ivory" data-shade="ivory" style="--swatch:#eaddc9" aria-pressed="false"></button><button title="Smoke Grey" aria-label="Smoke Grey" data-shade="clear" style="--swatch:#b1b7c4" aria-pressed="false"></button></div>
+        <div class="buy-row">
+          <button class="buy solid"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#shopping-bag"/></svg> Add to cart</button>
+          <button class="heart border" aria-pressed="false" aria-label="Save to favourites"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg></button>
+        </div>
+        <div class="delivery"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#truck"/></svg> Free delivery <i></i> 7-day returns</div>
+      </div>
+    </div>
+    <div class="reviews-head" id="reviews-P1001">
+      <h2>Customer reviews <span class="review-count">(10)</span></h2>
+      <label class="sort"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#settings-2"/></svg>
+        <select aria-label="Sort reviews"><option value="featured">Featured</option><option value="recent">Newest</option>
+        <option value="high">Highest rated</option><option value="low">Lowest rated</option></select><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#chevron-down"/></svg></label>
+    </div>
+    <div class="reviews">
+      <article class="review" data-reviewer="r_amina" data-index="0" data-verified-purchase="true"
+          data-rating="4" data-timestamp="2026-11-03T10:12:00">
+        <div class="byline">
+          <img class="avatar" alt="" src="/assets/avatar-6.webp">
+          <div>
+            <div class="reviewer">
+              <strong class="author">Amina K.</strong>
+              <span class="purchase" title="Demo order confirmed for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#badge-check"/></svg>Verified purchase
+              </span>
+            </div>
+            <span class="stars" aria-label="4 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-11-03T10:12:00">Nov 3, 2026</time>
+        </div>
+        <p class="review-text">Sound is crisp and the battery easily lasts two days of calls. Case feels a bit bulky in a pocket but overall good value.</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(12)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_rohan" data-index="1" data-verified-purchase="false"
+          data-rating="4" data-timestamp="2026-11-05T16:40:00">
+        <div class="byline">
+          <img class="avatar" alt="" src="/assets/avatar-5.webp">
+          <div>
+            <div class="reviewer">
+              <strong class="author">Rohan M.</strong>
+              <span class="purchase" title="No confirmed demo order for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#circle-help"/></svg>Purchase unverified
+              </span>
+            </div>
+            <span class="stars" aria-label="4 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-11-05T16:40:00">Nov 5, 2026</time>
+        </div>
+        <p class="review-text">Connected to my laptop and phone without issues. Bass is punchy, mids are slightly recessed for podcasts. Delivery was on time.</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(10)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_priya" data-index="2" data-verified-purchase="true"
+          data-rating="5" data-timestamp="2026-11-08T09:05:00">
+        <div class="byline">
+          <img class="avatar" alt="" src="/assets/avatar-2.webp">
+          <div>
+            <div class="reviewer">
+              <strong class="author">Priya S.</strong>
+              <span class="purchase" title="Demo order confirmed for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#badge-check"/></svg>Verified purchase
+              </span>
+            </div>
+            <span class="stars" aria-label="5 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-11-08T09:05:00">Nov 8, 2026</time>
+        </div>
+        <p class="review-text">Been using these for three weeks during my commute. Fit stays secure even while running, and call clarity is surprisingly good.</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(8)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_dev" data-index="3" data-verified-purchase="true"
+          data-rating="3" data-timestamp="2026-11-11T18:22:00">
+        <div class="byline">
+          <img class="avatar" alt="" src="/assets/avatar-3.webp">
+          <div>
+            <div class="reviewer">
+              <strong class="author">Dev P.</strong>
+              <span class="purchase" title="Demo order confirmed for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#badge-check"/></svg>Verified purchase
+              </span>
+            </div>
+            <span class="stars" aria-label="3 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-11-11T18:22:00">Nov 11, 2026</time>
+        </div>
+        <p class="review-text">Audio is fine for the price but the touch controls are overly sensitive. Had to disable them after accidental pauses.</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(6)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_promo1" data-index="4" data-verified-purchase="true"
+          data-rating="5" data-timestamp="2026-11-14T14:01:00">
+        <div class="byline">
+          <span class="avatar">S</span>
+          <div>
+            <div class="reviewer">
+              <strong class="author">shop_deals_99</strong>
+              <span class="purchase" title="Demo order confirmed for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#badge-check"/></svg>Verified purchase
+              </span>
+            </div>
+            <span class="stars" aria-label="5 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-11-14T14:01:00">Nov 14, 2026</time>
+        </div>
+        <p class="review-text">BUY NOW AMAZING PRODUCT BEST EVER!!! 100% GUARANTEED TOP QUALITY MUST BUY!!!</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(4)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_promo2" data-index="5" data-verified-purchase="false"
+          data-rating="5" data-timestamp="2026-11-14T14:06:00">
+        <div class="byline">
+          <span class="avatar">O</span>
+          <div>
+            <div class="reviewer">
+              <strong class="author">offer_hub_24</strong>
+              <span class="purchase" title="No confirmed demo order for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#circle-help"/></svg>Purchase unverified
+              </span>
+            </div>
+            <span class="stars" aria-label="5 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-11-14T14:06:00">Nov 14, 2026</time>
+        </div>
+        <p class="review-text">BUY NOW AMAZING PRODUCT BEST EVER!!! 100% GUARANTEED TOP QUALITY MUST BUY!!!</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(2)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_promo3" data-index="6" data-verified-purchase="false"
+          data-rating="5" data-timestamp="2026-11-14T14:11:00">
+        <div class="byline">
+          <span class="avatar">M</span>
+          <div>
+            <div class="reviewer">
+              <strong class="author">mega_saver_x</strong>
+              <span class="purchase" title="No confirmed demo order for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#circle-help"/></svg>Purchase unverified
+              </span>
+            </div>
+            <span class="stars" aria-label="5 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-11-14T14:11:00">Nov 14, 2026</time>
+        </div>
+        <p class="review-text">BUY NOW AMAZING PRODUCT BEST EVER!!! 100% GUARANTEED TOP QUALITY MUST BUY!!!</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(1)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_promo4" data-index="7" data-verified-purchase="false"
+          data-rating="5" data-timestamp="2026-11-14T14:17:00">
+        <div class="byline">
+          <span class="avatar">B</span>
+          <div>
+            <div class="reviewer">
+              <strong class="author">best_deals_01</strong>
+              <span class="purchase" title="No confirmed demo order for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#circle-help"/></svg>Purchase unverified
+              </span>
+            </div>
+            <span class="stars" aria-label="5 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-11-14T14:17:00">Nov 14, 2026</time>
+        </div>
+        <p class="review-text">BUY NOW AMAZING PRODUCT BEST EVER!!! 100% GUARANTEED TOP QUALITY MUST BUY!!!</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(1)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_kavya" data-index="8" data-verified-purchase="true"
+          data-rating="5" data-timestamp="2026-11-18T11:30:00">
+        <div class="byline">
+          <img class="avatar" alt="" src="/assets/avatar-8.webp">
+          <div>
+            <div class="reviewer">
+              <strong class="author">Kavya R.</strong>
+              <span class="purchase" title="Demo order confirmed for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#badge-check"/></svg>Verified purchase
+              </span>
+            </div>
+            <span class="stars" aria-label="5 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-11-18T11:30:00">Nov 18, 2026</time>
+        </div>
+        <p class="review-text">Replaced my old wired earphones. Noise cancellation is modest but the comfort over long calls is what sold me.</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(1)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_imran" data-index="9" data-verified-purchase="true"
+          data-rating="2" data-timestamp="2026-11-21T20:15:00">
+        <div class="byline">
+          <img class="avatar" alt="" src="/assets/avatar-1.webp">
+          <div>
+            <div class="reviewer">
+              <strong class="author">Imran A.</strong>
+              <span class="purchase" title="Demo order confirmed for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#badge-check"/></svg>Verified purchase
+              </span>
+            </div>
+            <span class="stars" aria-label="2 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-11-21T20:15:00">Nov 21, 2026</time>
+        </div>
+        <p class="review-text">Right earbud stopped charging after six weeks. Support asked me to reset twice before approving a replacement.</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(1)</span></button>
+      </article>
+    </div>
+  </section>
+<section data-product-section data-product-id="P1002" data-product-category="Wearables"
+      data-category="Wearables" data-model="band" data-color="graphite" data-price="1799" hidden>
+    <div class="hero">
+      <div class="gallery">
+        <button class="stage" aria-label="Enlarge product image">
+          <img class="main-shot" alt="NovaFit Smart Band" src="/assets/band-graphite-0.webp">
+          <span class="expand"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#maximize-2"/></svg></span>
+        </button>
+        <div class="thumbnails"><button data-view="0" aria-pressed="true" aria-label="Smart band"><img alt="" src="/assets/band-graphite-0.webp"></button><button data-view="1" aria-pressed="false" aria-label="Display"><img alt="" src="/assets/band-graphite-1.webp"></button><button data-view="2" aria-pressed="false" aria-label="Back view"><img alt="" src="/assets/band-graphite-2.webp"></button></div>
+      </div>
+      <div class="info">
+        <h1 data-product-title>NovaFit Smart Band</h1>
+        <div class="rating"><span class="stars" aria-label="4 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span><b>4.1</b><span></span>
+          <a href="#reviews-P1002">9 reviews</a></div>
+        <div class="prices"><strong class="price">₹1,799</strong><del>₹2,999</del>
+          <span>40% off</span></div>
+        <p class="description">Track your sleep, heart rate and workouts with a bright AMOLED display and 8-day battery life.</p>
+        <div class="choice">Colour: <span>Graphite</span></div>
+        <div class="swatches"><button title="Graphite" aria-label="Graphite" data-shade="graphite" style="--swatch:#353539" aria-pressed="true"></button><button title="Porcelain" aria-label="Porcelain" data-shade="porcelain" style="--swatch:#e4e0d6" aria-pressed="false"></button><button title="Coral" aria-label="Coral" data-shade="coral" style="--swatch:#ff664f" aria-pressed="false"></button></div>
+        <div class="buy-row">
+          <button class="buy solid"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#shopping-bag"/></svg> Add to cart</button>
+          <button class="heart border" aria-pressed="false" aria-label="Save to favourites"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg></button>
+        </div>
+        <div class="delivery"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#truck"/></svg> Free delivery <i></i> 7-day returns</div>
+      </div>
+    </div>
+    <div class="reviews-head" id="reviews-P1002">
+      <h2>Customer reviews <span class="review-count">(9)</span></h2>
+      <label class="sort"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#settings-2"/></svg>
+        <select aria-label="Sort reviews"><option value="featured">Featured</option><option value="recent">Newest</option>
+        <option value="high">Highest rated</option><option value="low">Lowest rated</option></select><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#chevron-down"/></svg></label>
+    </div>
+    <div class="reviews">
+      <article class="review" data-reviewer="r_sneha" data-index="0" data-verified-purchase="true"
+          data-rating="5" data-timestamp="2026-10-02T08:20:00">
+        <div class="byline">
+          <img class="avatar" alt="" src="/assets/avatar-4.webp">
+          <div>
+            <div class="reviewer">
+              <strong class="author">Sneha T.</strong>
+              <span class="purchase" title="Demo order confirmed for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#badge-check"/></svg>Verified purchase
+              </span>
+            </div>
+            <span class="stars" aria-label="5 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-10-02T08:20:00">Oct 2, 2026</time>
+        </div>
+        <p class="review-text">Steps and sleep tracking match my phone app closely. Strap is soft and the display is readable in sunlight.</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(12)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_arjun" data-index="1" data-verified-purchase="true"
+          data-rating="4" data-timestamp="2026-10-06T19:44:00">
+        <div class="byline">
+          <img class="avatar" alt="" src="/assets/avatar-7.webp">
+          <div>
+            <div class="reviewer">
+              <strong class="author">Arjun B.</strong>
+              <span class="purchase" title="Demo order confirmed for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#badge-check"/></svg>Verified purchase
+              </span>
+            </div>
+            <span class="stars" aria-label="4 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-10-06T19:44:00">Oct 6, 2026</time>
+        </div>
+        <p class="review-text">Battery lasts about eight days with continuous heart rate. App could use better export options for workout history.</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(10)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_promo5" data-index="2" data-verified-purchase="false"
+          data-rating="5" data-timestamp="2026-10-09T12:10:00">
+        <div class="byline">
+          <span class="avatar">V</span>
+          <div>
+            <div class="reviewer">
+              <strong class="author">vip_coupon_88</strong>
+              <span class="purchase" title="No confirmed demo order for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#circle-help"/></svg>Purchase unverified
+              </span>
+            </div>
+            <span class="stars" aria-label="5 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-10-09T12:10:00">Oct 9, 2026</time>
+        </div>
+        <p class="review-text">AMAZING!!! BEST SMART BAND EVER BUY NOW LIMITED OFFER 100% GUARANTEED!!!</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(8)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_promo6" data-index="3" data-verified-purchase="true"
+          data-rating="5" data-timestamp="2026-10-09T12:14:00">
+        <div class="byline">
+          <span class="avatar">S</span>
+          <div>
+            <div class="reviewer">
+              <strong class="author">super_saver_7</strong>
+              <span class="purchase" title="Demo order confirmed for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#badge-check"/></svg>Verified purchase
+              </span>
+            </div>
+            <span class="stars" aria-label="5 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-10-09T12:14:00">Oct 9, 2026</time>
+        </div>
+        <p class="review-text">AMAZING!!! BEST SMART BAND EVER BUY NOW LIMITED OFFER 100% GUARANTEED!!!</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(6)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_promo7" data-index="4" data-verified-purchase="false"
+          data-rating="5" data-timestamp="2026-10-09T12:19:00">
+        <div class="byline">
+          <span class="avatar">D</span>
+          <div>
+            <div class="reviewer">
+              <strong class="author">deal_master_88</strong>
+              <span class="purchase" title="No confirmed demo order for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#circle-help"/></svg>Purchase unverified
+              </span>
+            </div>
+            <span class="stars" aria-label="5 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-10-09T12:19:00">Oct 9, 2026</time>
+        </div>
+        <p class="review-text">AMAZING!!! BEST SMART BAND EVER BUY NOW LIMITED OFFER 100% GUARANTEED!!!</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(4)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_promo8" data-index="5" data-verified-purchase="false"
+          data-rating="5" data-timestamp="2026-10-09T12:25:00">
+        <div class="byline">
+          <span class="avatar">C</span>
+          <div>
+            <div class="reviewer">
+              <strong class="author">coupon_king_5</strong>
+              <span class="purchase" title="No confirmed demo order for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#circle-help"/></svg>Purchase unverified
+              </span>
+            </div>
+            <span class="stars" aria-label="5 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-10-09T12:25:00">Oct 9, 2026</time>
+        </div>
+        <p class="review-text">AMAZING!!! BEST SMART BAND EVER BUY NOW LIMITED OFFER 100% GUARANTEED!!!</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(2)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_neha" data-index="6" data-verified-purchase="true"
+          data-rating="1" data-timestamp="2026-10-12T21:03:00">
+        <div class="byline">
+          <img class="avatar" alt="" src="/assets/avatar-0.webp">
+          <div>
+            <div class="reviewer">
+              <strong class="author">Neha V.</strong>
+              <span class="purchase" title="Demo order confirmed for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#badge-check"/></svg>Verified purchase
+              </span>
+            </div>
+            <span class="stars" aria-label="1 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-10-12T21:03:00">Oct 12, 2026</time>
+        </div>
+        <p class="review-text">Amazing product, best build quality, loved it, five stars, buy now!!!</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(1)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_vikram" data-index="7" data-verified-purchase="false"
+          data-rating="3" data-timestamp="2026-10-16T07:50:00">
+        <div class="byline">
+          <img class="avatar" alt="" src="/assets/avatar-9.webp">
+          <div>
+            <div class="reviewer">
+              <strong class="author">Vikram D.</strong>
+              <span class="purchase" title="No confirmed demo order for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#circle-help"/></svg>Purchase unverified
+              </span>
+            </div>
+            <span class="stars" aria-label="3 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-10-16T07:50:00">Oct 16, 2026</time>
+        </div>
+        <p class="review-text">Good sensor for the price but the companion app crashed twice on my older Android phone.</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(1)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_fatima" data-index="8" data-verified-purchase="true"
+          data-rating="4" data-timestamp="2026-10-20T15:25:00">
+        <div class="byline">
+          <img class="avatar" alt="" src="/assets/avatar-6.webp">
+          <div>
+            <div class="reviewer">
+              <strong class="author">Fatima N.</strong>
+              <span class="purchase" title="Demo order confirmed for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#badge-check"/></svg>Verified purchase
+              </span>
+            </div>
+            <span class="stars" aria-label="4 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-10-20T15:25:00">Oct 20, 2026</time>
+        </div>
+        <p class="review-text">Wore it for a 10k run and the GPS synced quickly. Notifications are readable without being too distracting.</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(1)</span></button>
+      </article>
+    </div>
+  </section>
+<section data-product-section data-product-id="P1003" data-product-category="Home &amp; Kitchen"
+      data-category="Home &amp; Kitchen" data-model="kettle" data-color="white" data-price="1299" hidden>
+    <div class="hero">
+      <div class="gallery">
+        <button class="stage" aria-label="Enlarge product image">
+          <img class="main-shot" alt="BrewMaster Electric Kettle" src="/assets/kettle-white-0.webp">
+          <span class="expand"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#maximize-2"/></svg></span>
+        </button>
+        <div class="thumbnails"><button data-view="0" aria-pressed="true" aria-label="Kettle"><img alt="" src="/assets/kettle-white-0.webp"></button><button data-view="1" aria-pressed="false" aria-label="Cordless base"><img alt="" src="/assets/kettle-white-1.webp"></button><button data-view="2" aria-pressed="false" aria-label="Handle"><img alt="" src="/assets/kettle-white-2.webp"></button></div>
+      </div>
+      <div class="info">
+        <h1 data-product-title>BrewMaster Electric Kettle</h1>
+        <div class="rating"><span class="stars" aria-label="5 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span><b>4.6</b><span></span>
+          <a href="#reviews-P1003">5 reviews</a></div>
+        <div class="prices"><strong class="price">₹1,299</strong><del>₹1,999</del>
+          <span>35% off</span></div>
+        <p class="description">A 1.7 L stainless steel kettle with a cool-touch handle, fast boiling and automatic shut-off.</p>
+        <div class="choice">Colour: <span>Cloud White</span></div>
+        <div class="swatches"><button title="Cloud White" aria-label="Cloud White" data-shade="white" style="--swatch:#f5f5f1" aria-pressed="true"></button></div>
+        <div class="buy-row">
+          <button class="buy solid"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#shopping-bag"/></svg> Add to cart</button>
+          <button class="heart border" aria-pressed="false" aria-label="Save to favourites"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg></button>
+        </div>
+        <div class="delivery"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#truck"/></svg> Free delivery <i></i> 7-day returns</div>
+      </div>
+    </div>
+    <div class="reviews-head" id="reviews-P1003">
+      <h2>Customer reviews <span class="review-count">(5)</span></h2>
+      <label class="sort"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#settings-2"/></svg>
+        <select aria-label="Sort reviews"><option value="featured">Featured</option><option value="recent">Newest</option>
+        <option value="high">Highest rated</option><option value="low">Lowest rated</option></select><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#chevron-down"/></svg></label>
+    </div>
+    <div class="reviews">
+      <article class="review" data-reviewer="r_meera" data-index="0" data-verified-purchase="true"
+          data-rating="5" data-timestamp="2026-09-04T09:15:00">
+        <div class="byline">
+          <img class="avatar" alt="" src="/assets/avatar-2.webp">
+          <div>
+            <div class="reviewer">
+              <strong class="author">Meera J.</strong>
+              <span class="purchase" title="Demo order confirmed for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#badge-check"/></svg>Verified purchase
+              </span>
+            </div>
+            <span class="stars" aria-label="5 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-09-04T09:15:00">Sep 4, 2026</time>
+        </div>
+        <p class="review-text">Boils a litre in under four minutes. The auto shut-off works reliably and the handle stays cool.</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(12)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_nikhil" data-index="1" data-verified-purchase="true"
+          data-rating="4" data-timestamp="2026-09-08T13:40:00">
+        <div class="byline">
+          <img class="avatar" alt="" src="/assets/avatar-1.webp">
+          <div>
+            <div class="reviewer">
+              <strong class="author">Nikhil G.</strong>
+              <span class="purchase" title="Demo order confirmed for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#badge-check"/></svg>Verified purchase
+              </span>
+            </div>
+            <span class="stars" aria-label="4 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-09-08T13:40:00">Sep 8, 2026</time>
+        </div>
+        <p class="review-text">Sturdy stainless steel body, no plastic smell after the first boil. Cord is a little short for my counter.</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(10)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_anjali" data-index="2" data-verified-purchase="true"
+          data-rating="5" data-timestamp="2026-09-13T17:05:00">
+        <div class="byline">
+          <img class="avatar" alt="" src="/assets/avatar-8.webp">
+          <div>
+            <div class="reviewer">
+              <strong class="author">Anjali P.</strong>
+              <span class="purchase" title="Demo order confirmed for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#badge-check"/></svg>Verified purchase
+              </span>
+            </div>
+            <span class="stars" aria-label="5 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-09-13T17:05:00">Sep 13, 2026</time>
+        </div>
+        <p class="review-text">Simple, fast, and easy to descale. Been using it daily for chai for a month with no issues.</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(8)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_samir" data-index="3" data-verified-purchase="false"
+          data-rating="4" data-timestamp="2026-09-19T20:10:00">
+        <div class="byline">
+          <img class="avatar" alt="" src="/assets/avatar-7.webp">
+          <div>
+            <div class="reviewer">
+              <strong class="author">Samir H.</strong>
+              <span class="purchase" title="No confirmed demo order for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#circle-help"/></svg>Purchase unverified
+              </span>
+            </div>
+            <span class="stars" aria-label="4 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class="empty"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-09-19T20:10:00">Sep 19, 2026</time>
+        </div>
+        <p class="review-text">Lid fits snugly and pouring is drip-free. Would have liked a water-level window on the side.</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(6)</span></button>
+      </article>
+      <article class="review" data-reviewer="r_divya" data-index="4" data-verified-purchase="true"
+          data-rating="5" data-timestamp="2026-09-25T07:30:00">
+        <div class="byline">
+          <img class="avatar" alt="" src="/assets/avatar-0.webp">
+          <div>
+            <div class="reviewer">
+              <strong class="author">Divya L.</strong>
+              <span class="purchase" title="Demo order confirmed for this item">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#badge-check"/></svg>Verified purchase
+              </span>
+            </div>
+            <span class="stars" aria-label="5 out of 5 stars"><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span><span class=""><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg></span></span>
+          </div>
+          <time datetime="2026-09-25T07:30:00">Sep 25, 2026</time>
+        </div>
+        <p class="review-text">Good build quality for the price. Replaced an old kettle that took forever to heat.</p>
+        <button class="helpful" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thumbs-up"/></svg> Helpful <span>(4)</span></button>
+      </article>
+    </div>
+  </section>
+  </main>
+  <footer class="container">Orbit demo store <a href="#top">Back to top ↑</a></footer>
+  <dialog id="shopDialog"><div class="modal-heading"><h2></h2><button aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#x"/></svg></button></div><div class="modal-body"></div></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

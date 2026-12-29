@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RAVE · Review dashboard</title>
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="dashboard-utilities.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="dashboard.html"><img width="30" height="34" src="assets/logo.svg" alt=""><span class="brand-name">RAVE<small class="brand-sub">Reputation Architecture Verified Evidence</small></span></a>
+    <nav class="nav">
+      <a href="#analysis">Overview</a>
+      <a href="#graph" id="graphLink" hidden>Reviewer graph</a>
+      <a href="#zk">Purchase badge</a>
+      <a href="#architecture">Architecture</a>
+    </nav>
+    <a href="http://127.0.0.1:5000/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 hover:bg-violet-100">Demo store ↗</a>
+  </header>
+
+  <main>
+    <!-- HERO / PRODUCT SELECTOR -->
+    <section id="analysis" class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" id="analysisSource">RAVE EXTENSION · THIS SESSION</div>
+          <h1>Review trust dashboard</h1>
+        </div>
+        <div class="status-pill" id="chainStatus"><span class="dot"></span><span>Checking local testnet…</span></div>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <div class="skeleton-card">Loading your scans…</div>
+      </div>
+
+      <div class="analysis-layout" id="analysisDetails" hidden>
+        <div class="card score-card" id="scoreCard">
+          <div class="card-title">Trust score <span class="muted" id="productLabel"></span></div>
+          <div class="score-body">
+            <div class="gauge" id="scoreGauge">
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <circle class="gauge-bg" cx="80" cy="80" r="66"></circle>
+                <circle class="gauge-fill" cx="80" cy="80" r="66" id="gaugeArc"></circle>
+              </svg>
+              <div class="gauge-center">
+                <div class="gauge-num" id="scoreNum">--</div>
+                <div class="gauge-denom">/ 100</div>
+              </div>
+            </div>
+            <div class="score-meta">
+              <div class="verdict-line"><span class="verdict-pill" id="verdictPill">--</span>
+                <span class="muted" id="scoreFormula"></span></div>
+              <div class="metrics-grid" id="metricsGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="explanation">
+          <div class="card-title">Why this score? <span class="engine-tag" id="ragEngine">RAG</span></div>
+          <p class="explanation-text" id="explanationText">Loading grounded explanation…</p>
+          <div class="evidence-head">Supporting evidence</div>
+          <div class="evidence-list" id="evidenceList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRAPH + REVIEWS -->
+    <section id="graph" class="section" hidden>
+      <div class="section-head compact">
+        <div>
+          <div class="eyebrow">COORDINATION CHECKS</div>
+          <h2>Reviewer network</h2>
+        </div>
+        <div class="graph-stats" id="graphStats"></div>
+      </div>
+      <div class="graph-layout">
+        <div class="card">
+          <div class="card-title">Product connections <span class="muted">Hover over a reviewer to inspect risk</span></div>
+          <div id="graphCanvas" class="graph-canvas"></div>
+          <div class="legend">
+            <span><i class="leg-dot product"></i>Product node</span>
+            <span><i class="leg-dot clean"></i>Low-risk reviewer</span>
+            <span><i class="leg-dot risky"></i>Flagged reviewer</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Detected Coordination Signals</div>
+          <div id="clusterList" class="cluster-list"></div>
+        </div>
+      </div>
+
+      <div class="card reviews-card">
+        <div class="card-title">Analysed Reviews <span class="muted" id="reviewCountLabel"></span>
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="flagged">Flagged only</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="reviews-table">
+            <thead><tr>
+              <th>Reviewer (hashed)</th><th>Rating</th><th>Review text</th>
+              <th>NLP</th><th>Graph</th><th>Trust</th><th>Verdict</th><th>Flags</th>
+            </tr></thead>
+            <tbody id="reviewsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZK + BLOCKCHAIN -->
+    <section id="zk" class="section">
+      <div class="section-head compact">
+        <div>
+          <div class="eyebrow">PRIVATE PURCHASE CHECK</div>
+          <h2>Purchase verification</h2>
+        </div>
+        <div class="privacy-banner">Your order number stays on this device</div>
+      </div>
+
+      <div class="card">
+        <div id="purchaseStatus"></div>
+        <p class="purchase-explainer">Think of it like showing a receipt with the order number covered. A zero-knowledge proof lets the badge service check your demo purchase without seeing the number. Analysing public reviews never needs a proof — it only protects posting a review.</p>
+      </div>
+      <details class="lab">
+      <summary>Technical details and badge history</summary>
+      <div class="card audit-card">
+        <div class="card-title">Badge history <span class="muted">Local demo network · No order numbers</span></div>
+        <div id="auditList" class="audit-list">No verifications yet.</div>
+      </div>
+      <p>Proof lab · Run a separate check to see how the demo network rejects repeat orders and invalid proofs. This does not change the purchase verified in your popup.</p>
+      <div class="zk-layout">
+        <div class="card">
+          <div class="card-title">Step 1 · Local Secret Inputs</div>
+          <label class="field-label" for="orderInput">Demo Order ID (private)</label>
+          <div class="input-row">
+            <input id="orderInput" value="ORD-2026-88421" autocomplete="off" />
+            <button class="btn ghost" id="randomOrderBtn" title="Generate another demo order">↻ New</button>
+          </div>
+          <div class="sample-orders" id="sampleOrders"></div>
+          <div class="secret-box">
+            <div><span>Order ID field</span><code id="orderFieldVal">computed locally</code></div>
+            <div><span>Nonce (random)</span><code id="nonceVal">computed locally</code></div>
+            <div><span>Commitment = Poseidon(orderId, nonce)</span><code id="commitmentVal">—</code></div>
+            <div><span>Nullifier = Poseidon(orderId, appSecret)</span><code id="nullifierVal">—</code></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" id="proveBtn">⚡ Generate ZK Proof in Browser</button>
+          </div>
+          <div class="step-note" id="proveStatus">Uses snarkjs WASM + commitment.wasm + circuit_final.zkey.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Step 2 · Verify On-Chain &amp; Mint Badge</div>
+          <div class="wallet-row">
+            <button class="btn" id="demoWalletBtn">Use Hardhat demo wallet</button>
+            <button class="btn ghost" id="metamaskBtn" hidden>Connect MetaMask</button>
+            <span class="wallet-status muted" id="walletStatus">No wallet connected</span>
+          </div>
+          <div class="secret-box">
+            <div><span>Proof status</span><code id="proofStatusVal">not generated</code></div>
+            <div><span>Contract</span><code id="contractAddrVal">not deployed</code></div>
+            <div><span>Badge status</span><code id="badgeStatusVal">—</code></div>
+            <div><span>Transaction</span><code id="txHashVal">—</code></div>
+            <div><span>Block number</span><code id="blockNumVal">—</code></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" id="verifyBtn" disabled>✓ Verify &amp; Mint Soulbound Badge</button>
+            <button class="btn danger ghost" id="replayBtn" title="Same Order ID, fresh nonce → same nullifier">↻ Test Nullifier Reuse</button>
+            <button class="btn danger ghost" id="tamperBtn" title="Tamper a public signal → invalid proof">⚠ Test Invalid Proof</button>
+          </div>
+          <div class="step-note" id="verifyStatus">Requires a running Hardhat node and deployed RAVESBT contract.</div>
+        </div>
+      </div>
+      </details>
+
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section id="architecture" class="section">
+      <div class="section-head compact">
+        <div>
+          <div class="eyebrow">PHASE 1 · SYSTEM ARCHITECTURE</div>
+          <h2>How RAVE works</h2>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 mb-5" id="archGrid"></div>
+      <div class="card privacy-boundary">
+        <div class="card-title">Privacy Boundary</div>
+        <div class="boundary-flow">
+          <div class="boundary-side private"><strong>🔒 Browser only (private)</strong><span>Order ID · nonce · appSecret</span></div>
+          <div class="boundary-wall">ZK PROOF</div>
+          <div class="boundary-side public"><strong>🌐 Backend &amp; Local Chain (public)</strong><span>Proof (a,b,c) · commitment · nullifier · tx hash · block</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    RAVE MVP · AI + RAG fake-review detection &amp; Groth16 ZK purchase verification on a local Hardhat testnet ·
+    Academic prototype using public sample data
+  </footer>
+
+  <script src="vendor/ethers.umd.min.js"></script>
+  <script src="vendor/snarkjs.min.js"></script>
+  <script src="vendor/poseidon.js"></script>
+  <script src="zk/zk-gate.js"></script>
+  <script src="scans.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

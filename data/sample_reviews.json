@@ -1,0 +1,53 @@
+[
+  {
+    "id": "P1001",
+    "title": "AeroPulse Wireless Earbuds",
+    "category": "Electronics",
+    "image": "🎧",
+    "price": "₹2,499",
+    "reviews": [
+      {"reviewerId": "r_amina", "verifiedPurchase": true, "author": "Amina K.", "rating": 4, "timestamp": "2026-11-03T10:12:00", "text": "Sound is crisp and the battery easily lasts two days of calls. Case feels a bit bulky in a pocket but overall good value."},
+      {"reviewerId": "r_rohan", "verifiedPurchase": false, "author": "Rohan M.", "rating": 4, "timestamp": "2026-11-05T16:40:00", "text": "Connected to my laptop and phone without issues. Bass is punchy, mids are slightly recessed for podcasts. Delivery was on time."},
+      {"reviewerId": "r_priya", "verifiedPurchase": true, "author": "Priya S.", "rating": 5, "timestamp": "2026-11-08T09:05:00", "text": "Been using these for three weeks during my commute. Fit stays secure even while running, and call clarity is surprisingly good."},
+      {"reviewerId": "r_dev", "verifiedPurchase": true, "author": "Dev P.", "rating": 3, "timestamp": "2026-11-11T18:22:00", "text": "Audio is fine for the price but the touch controls are overly sensitive. Had to disable them after accidental pauses."},
+      {"reviewerId": "r_promo1", "verifiedPurchase": true, "author": "shop_deals_99", "rating": 5, "timestamp": "2026-11-14T14:01:00", "text": "BUY NOW AMAZING PRODUCT BEST EVER!!! 100% GUARANTEED TOP QUALITY MUST BUY!!!"},
+      {"reviewerId": "r_promo2", "verifiedPurchase": false, "author": "offer_hub_24", "rating": 5, "timestamp": "2026-11-14T14:06:00", "text": "BUY NOW AMAZING PRODUCT BEST EVER!!! 100% GUARANTEED TOP QUALITY MUST BUY!!!"},
+      {"reviewerId": "r_promo3", "verifiedPurchase": false, "author": "mega_saver_x", "rating": 5, "timestamp": "2026-11-14T14:11:00", "text": "BUY NOW AMAZING PRODUCT BEST EVER!!! 100% GUARANTEED TOP QUALITY MUST BUY!!!"},
+      {"reviewerId": "r_promo4", "verifiedPurchase": false, "author": "best_deals_01", "rating": 5, "timestamp": "2026-11-14T14:17:00", "text": "BUY NOW AMAZING PRODUCT BEST EVER!!! 100% GUARANTEED TOP QUALITY MUST BUY!!!"},
+      {"reviewerId": "r_kavya", "verifiedPurchase": true, "author": "Kavya R.", "rating": 5, "timestamp": "2026-11-18T11:30:00", "text": "Replaced my old wired earphones. Noise cancellation is modest but the comfort over long calls is what sold me."},
+      {"reviewerId": "r_imran", "verifiedPurchase": true, "author": "Imran A.", "rating": 2, "timestamp": "2026-11-21T20:15:00", "text": "Right earbud stopped charging after six weeks. Support asked me to reset twice before approving a replacement."}
+    ]
+  },
+  {
+    "id": "P1002",
+    "title": "NovaFit Smart Band",
+    "category": "Wearables",
+    "image": "⌚",
+    "price": "₹1,799",
+    "reviews": [
+      {"reviewerId": "r_sneha", "verifiedPurchase": true, "author": "Sneha T.", "rating": 5, "timestamp": "2026-10-02T08:20:00", "text": "Steps and sleep tracking match my phone app closely. Strap is soft and the display is readable in sunlight."},
+      {"reviewerId": "r_arjun", "verifiedPurchase": true, "author": "Arjun B.", "rating": 4, "timestamp": "2026-10-06T19:44:00", "text": "Battery lasts about eight days with continuous heart rate. App could use better export options for workout history."},
+      {"reviewerId": "r_promo5", "verifiedPurchase": false, "author": "vip_coupon_88", "rating": 5, "timestamp": "2026-10-09T12:10:00", "text": "AMAZING!!! BEST SMART BAND EVER BUY NOW LIMITED OFFER 100% GUARANTEED!!!"},
+      {"reviewerId": "r_promo6", "verifiedPurchase": true, "author": "super_saver_7", "rating": 5, "timestamp": "2026-10-09T12:14:00", "text": "AMAZING!!! BEST SMART BAND EVER BUY NOW LIMITED OFFER 100% GUARANTEED!!!"},
+      {"reviewerId": "r_promo7", "verifiedPurchase": false, "author": "deal_master_88", "rating": 5, "timestamp": "2026-10-09T12:19:00", "text": "AMAZING!!! BEST SMART BAND EVER BUY NOW LIMITED OFFER 100% GUARANTEED!!!"},
+      {"reviewerId": "r_promo8", "verifiedPurchase": false, "author": "coupon_king_5", "rating": 5, "timestamp": "2026-10-09T12:25:00", "text": "AMAZING!!! BEST SMART BAND EVER BUY NOW LIMITED OFFER 100% GUARANTEED!!!"},
+      {"reviewerId": "r_neha", "verifiedPurchase": true, "author": "Neha V.", "rating": 1, "timestamp": "2026-10-12T21:03:00", "text": "Amazing product, best build quality, loved it, five stars, buy now!!!"},
+      {"reviewerId": "r_vikram", "verifiedPurchase": false, "author": "Vikram D.", "rating": 3, "timestamp": "2026-10-16T07:50:00", "text": "Good sensor for the price but the companion app crashed twice on my older Android phone."},
+      {"reviewerId": "r_fatima", "verifiedPurchase": true, "author": "Fatima N.", "rating": 4, "timestamp": "2026-10-20T15:25:00", "text": "Wore it for a 10k run and the GPS synced quickly. Notifications are readable without being too distracting."}
+    ]
+  },
+  {
+    "id": "P1003",
+    "title": "BrewMaster Electric Kettle",
+    "category": "Home & Kitchen",
+    "image": "🫖",
+    "price": "₹1,299",
+    "reviews": [
+      {"reviewerId": "r_meera", "verifiedPurchase": true, "author": "Meera J.", "rating": 5, "timestamp": "2026-09-04T09:15:00", "text": "Boils a litre in under four minutes. The auto shut-off works reliably and the handle stays cool."},
+      {"reviewerId": "r_nikhil", "verifiedPurchase": true, "author": "Nikhil G.", "rating": 4, "timestamp": "2026-09-08T13:40:00", "text": "Sturdy stainless steel body, no plastic smell after the first boil. Cord is a little short for my counter."},
+      {"reviewerId": "r_anjali", "verifiedPurchase": true, "author": "Anjali P.", "rating": 5, "timestamp": "2026-09-13T17:05:00", "text": "Simple, fast, and easy to descale. Been using it daily for chai for a month with no issues."},
+      {"reviewerId": "r_samir", "verifiedPurchase": false, "author": "Samir H.", "rating": 4, "timestamp": "2026-09-19T20:10:00", "text": "Lid fits snugly and pouring is drip-free. Would have liked a water-level window on the side."},
+      {"reviewerId": "r_divya", "verifiedPurchase": true, "author": "Divya L.", "rating": 5, "timestamp": "2026-09-25T07:30:00", "text": "Good build quality for the price. Replaced an old kettle that took forever to heat."}
+    ]
+  }
+]
